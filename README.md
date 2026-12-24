@@ -1,17 +1,52 @@
-# Starfield Wilds 星野大陆
+# 星野大陆 · Starfield Wilds
 
-A single-file, offline-playable open world game built with an AI agent for the make.fun open world game bounty.
+一个单文件、离线可玩的 2.5D 开放世界冒险游戏。打开 `game/index.html` 即可游玩，
+零外部请求、零依赖，键盘 + 鼠标操作，中文界面。
 
-## Play
-Open `index.html` in a desktop browser. No build step, no network, no external assets.
+## 玩法
 
-## Features
-- Procedural island continent with 8 biomes, height-based 2.5D terrain, cliffs, day/night cycle and weather
-- Village with 5 NPCs and 4 quest chains
-- Gathering, crafting upgrades, achievements, landmarks, treasure chests, minimap and autosave
-- 3 active skills (Whirlwind Slash, Starfall, Wind Step) with mana and cooldowns
-- 3 companion pets that follow, fight, level up and can be swapped
-- 4 enemy types plus a boss, damage numbers, particles and screen shake
+- **程序化大陆**：224×224 的高度场 + 湿度场生成九种生物群系（深水、浅滩、沙滩、
+  草原、森林、丘陵、雪岭、晶原、熔原），地标包括晨星村、镜湖、萤火林、雪岭哨站、
+  熔原营地与晶峰祭坛，道路连接各处，村庄建筑带招牌。
+- **九步主线任务链**：与村长交谈 → 收集 5 枚星辉碎片 → 回报 → 清剿镜湖野兽 →
+  点亮雪岭星灯 → 清剿熔原熔火兽 → 唤醒噬星巨像 → 击败 Boss → 自由漫游。
+  任务面板、小地图金色标记与方向箭头全程指引。
+- **战斗**：挥剑（空格/鼠标，带弧光）、三个主动技能——Q 流星坠（范围投射）、
+  F 星环爆（击退）、R 治愈星辉，带冷却与星力消耗；H 喝药水。
+- **星灵伙伴**：焰尾狐（攻击 +30%）、疾风兔（移速 +25%）、泉灵鹿（持续回血），
+  按 1/2/3 切换，跟随出战。
+- **敌人与 Boss**：史莱姆、夜影狼、熔火兽、晶傀儡分区刷新、追击 AI，夜里更凶；
+  Boss 噬星巨像沉睡于晶峰祭坛，三阶段战斗（震地 / 星陨弹幕 / 召唤傀儡），
+  击败后有胜利结算屏。
+- **活的世界**：昼夜循环（星空、月亮、村庄灯火、萤火林萤火虫）、晴/雨/雪/星尘
+  天气、WebAudio 合成音效与背景音乐（M 静音）、粒子/飘字/震屏/受伤闪红。
+- **星舟载具**：停在晨星村广场，E 骑乘/下舟，移速大幅提升，可渡湖。
+- 升级、星币、药水、游泳减速、自动存档（localStorage）一应俱全。
 
-## Controls
-WASD / arrows move, Shift sprint, Space or mouse attack, E interact, Q potion, 1/2/3 skills, T swap pet, Esc pause.
+## 操作
+
+| 按键 | 作用 |
+| --- | --- |
+| WASD / 方向键 | 移动 |
+| Shift | 疾跑 |
+| 空格 / 鼠标点击 | 挥剑 |
+| Q / F / R | 流星坠 / 星环爆 / 治愈星辉 |
+| H | 喝药水 |
+| 1 / 2 / 3 | 切换星灵伙伴 |
+| E | 交谈 / 互动 / 骑乘星舟 |
+| M | 静音开关 |
+| Esc | 暂停 |
+
+## 截图模式
+
+`game/index.html?shot=start|play|boss|lake&seed=1` 会摆好确定性场景并冻结更新，
+用于生成参赛截图。
+
+## 参赛打包
+
+`node main.ts` 会把 `game/` 与 `screenshots/` 复制到输出目录并生成 `dossier.json`
+（本地验证：`MAKEFUN_OUTPUT_DIR=/tmp/mf-out2 node main.ts`）。
+
+## 许可
+
+MIT，见 `LICENSE`。
